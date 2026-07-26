@@ -77,7 +77,31 @@ local Tab2 = Window:CreateTab("Inf Bites", "cookie")
 Tab2:CreateButton({
     Name = "Run Script",
     Callback = function()
-        loadstring(game:HttpGet("https://pastebin.com/raw/kwMM7v5S"))()
+        Rayfield:Notify({
+            Title = "Execute?",
+            Content = "Warning, this works only on private servers!",
+            Duration = 999,
+            Image = 4483362458,
+            Buttons = {
+                Yes = function()
+                    loadstring(game:HttpGet("https://rawscripts.net/raw/Mukbang-Game-Testing-Almost-inf-eat-laggi-in-mobile-240935"))()
+                    Rayfield:Notify({
+                        Title = "Executed",
+                        Content = "Inf Bites script executed!",
+                        Duration = 3,
+                        Image = 4483362458,
+                    })
+                end,
+                No = function()
+                    Rayfield:Notify({
+                        Title = "Cancelled",
+                        Content = "Script execution cancelled.",
+                        Duration = 3,
+                        Image = 4483362458,
+                    })
+                end
+            }
+        })
     end,
 })
 
